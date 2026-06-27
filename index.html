@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>For My Love ❤️</title>
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+			font-family: Georgia, serif;
+		}
+
+		body {
+			height: 100vh;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			background: linear-gradient(135deg, #ffd1dc, #ffe6f0);
+			overflow: hidden;
+		}
+
+		.card {
+			background: white;
+			padding: 40px;
+			border-radius: 25px;
+			text-align: center;
+			width: 90%;
+			max-width: 500px;
+			box-shadow: 0 10px 30px rgba(0, 0, 0, .2);
+			z-index: 10;
+		}
+
+		h1,
+		h2 {
+			margin-bottom: 20px;
+			color: #444;
+		}
+
+		button {
+			padding: 12px 25px;
+			margin: 10px;
+			border: none;
+			border-radius: 30px;
+			cursor: pointer;
+			font-size: 16px;
+			transition: .3s;
+		}
+
+		.yes {
+			background: #ff4d88;
+			color: white;
+		}
+
+		.no {
+			background: white;
+			border: 2px solid #ff4d88;
+		}
+
+		.option {
+			background: #ff4d88;
+			color: white;
+		}
+
+		input[type=date] {
+			padding: 10px;
+			font-size: 16px;
+		}
+
+		.heart {
+			position: absolute;
+			color: #ff4d88;
+			font-size: 20px;
+			animation: float 8s linear infinite;
+		}
+
+		@keyframes float {
+			0% {
+				transform: translateY(100vh);
+				opacity: 1;
+			}
+
+			100% {
+				transform: translateY(-100px);
+				opacity: 0;
+			}
+		}
+
+		.big-heart {
+			font-size: 70px;
+			animation: pulse 1s infinite;
+		}
+
+		@keyframes pulse {
+			50% {
+				transform: scale(1.2);
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<div id="app"></div>
+	<script>
+		let answers = {};
+
+		function page1() {
+			document.getElementById("app").innerHTML = ` <div class="card"> <h1>Will you go on a date with me? ❤️</h1> <button class="yes" onclick="page2()">Yes</button> <button class="no" id="noBtn">No</button> </div> `;
+			setTimeout(() => {
+				let btn = document.getElementById("noBtn");
+				btn.addEventListener("mouseover", () => {
+					btn.style.position = "absolute";
+					btn.style.left = Math.random() * 80 + "%";
+					btn.style.top = Math.random() * 80 + "%";
+				});
+			}, 100);
+		}
+
+		function page2() {
+			document.getElementById("app").innerHTML = ` <div class="card"> <h2>When are you free? 📅</h2> <input type="date" id="date"> <br><br> <button class="option" onclick="saveDate()"> Next </button> </div> `;
+		}
+
+		function saveDate() {
+			answers.date = document.getElementById("date").value;
+			page3();
+		}
+
+		function page3() {
+			document.getElementById("app").innerHTML = ` <div class="card"> <h2>What time? 🕒</h2> <button class="option" onclick="saveTime('7:00 PM')"> Evening </button> <button class="option" onclick="saveTime('8:30 PM')"> Night </button> <button class="option" onclick="saveTime('10:00 PM')"> Late Night </button> </div> `;
+		}
+
+		function saveTime(time) {
+			answers.time = time;
+			page4();
+		}
+
+		function page4() {
+			document.getElementById("app").innerHTML = ` <div class="card"> <h2>What are we feeling? 🍕</h2> <button class="option" onclick="finish('Pizza')">Pizza</button> <button class="option" onclick="finish('Biryani')">Biryani</button> <button class="option" onclick="finish('Burger')">Burger</button> <button class="option" onclick="finish('Pasta')">Pasta</button> <button class="option" onclick="finish('Dessert')">Dessert</button> </div> `;
+		}
+
+		function finish(food) {
+			answers.food = food;
+			document.getElementById("app").innerHTML = ` <div class="card"> <div class="big-heart">❤️</div> <h1>Date Confirmed!</h1> <p><b>Date:</b> ${answers.date}</p> <br> <p><b>Time:</b> ${answers.time}</p> <br> <p><b>Food:</b> ${answers.food}</p> <br> <h2>Can't wait to see you 🥰</h2> </div> `;
+		}
+		setInterval(() => {
+			let heart = document.createElement("div");
+			heart.classList.add("heart");
+			heart.innerHTML = "❤️";
+			heart.style.left = Math.random() * 100 + "vw";
+			heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+			document.body.appendChild(heart);
+			setTimeout(() => {
+				heart.remove();
+			}, 8000);
+		}, 500);
+		page1();
+	</script>
+</body>
+
+</html>
